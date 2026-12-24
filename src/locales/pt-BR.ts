@@ -1,6 +1,8 @@
 import type { Messages } from "@/locales/en"
 
-export const ptBR: Messages = {
+export { default as pluginErrors } from "./plugin-errors/pt-BR"
+
+export const messages: Messages = {
   "banked.available": "{count} disponíveis",
   "banked.expiresIn": "{count} redefinições expiram em {time}",
   "banked.unknownExpiry": "{count} redefinições: validade desconhecida",
@@ -28,6 +30,7 @@ export const ptBR: Messages = {
   "nav.home": "Início",
   "nav.help": "Ajuda",
   "nav.settings": "Configurações",
+  "settings.loadFailed": "Não foi possível carregar as configurações.",
   "nav.refreshUsage": "Atualizar uso",
   "nav.disablePlugin": "Desativar plug-in",
   "nav.inspect": "Inspecionar elemento",

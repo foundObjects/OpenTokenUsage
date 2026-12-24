@@ -1,6 +1,8 @@
 import type { Messages } from "@/locales/en"
 
-export const es419: Messages = {
+export { default as pluginErrors } from "./plugin-errors/es-419"
+
+export const messages: Messages = {
   "banked.available": "{count} disponibles",
   "banked.expiresIn": "{count} reinicios vencen en {time}",
   "banked.unknownExpiry": "{count} reinicios: vencimiento desconocido",
@@ -28,6 +30,7 @@ export const es419: Messages = {
   "nav.home": "Inicio",
   "nav.help": "Ayuda",
   "nav.settings": "Configuración",
+  "settings.loadFailed": "No se pudo cargar la configuración.",
   "nav.refreshUsage": "Actualizar uso",
   "nav.disablePlugin": "Desactivar complemento",
   "nav.inspect": "Inspeccionar elemento",

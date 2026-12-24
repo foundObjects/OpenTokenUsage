@@ -1,6 +1,8 @@
 import type { Messages } from "@/locales/en"
 
-export const tr: Messages = {
+export { default as pluginErrors } from "./plugin-errors/tr-TR"
+
+export const messages: Messages = {
   "banked.available": "{count} kullanılabilir",
   "banked.expiresIn": "{count} sıfırlamanın süresi {time} sonra dolacak",
   "banked.unknownExpiry": "{count} sıfırlama: son kullanma tarihi bilinmiyor",
@@ -28,6 +30,7 @@ export const tr: Messages = {
   "nav.home": "Ana sayfa",
   "nav.help": "Yardım",
   "nav.settings": "Ayarlar",
+  "settings.loadFailed": "Ayarlar yüklenemedi.",
   "nav.refreshUsage": "Kullanımı yenile",
   "nav.disablePlugin": "Eklentiyi devre dışı bırak",
   "nav.inspect": "Öğeyi incele",
