@@ -542,7 +542,7 @@ export const ptBR: Messages = {
   "settings.strip.offset": "Espaçamento (px)",
   "settings.strip.positionHint": "Direita fica ao lado da bandeja. A outra opção segue o alinhamento dos ícones do Windows: a borda esquerda quando estão centralizados, o centro quando estão à esquerda. A faixa não cobre Iniciar, apps nem Widgets. O espaçamento acompanha a escala da tela.",
   "settings.strip.enable": "Mostrar na barra de tarefas",
-  "settings.strip.enableHint": "O Windows não tem um lugar oficial para isso, então uma atualização pode movê-la ou ocultá-la. Enquanto estiver ativa, a área de notificação mostra só o ícone do app; escolher outro estilo de ícone desativa a faixa.",
+  "settings.strip.enableHint": "A faixa funciona com qualquer estilo de ícone da área de notificação. O Windows não tem um lugar oficial para a faixa, então uma atualização pode movê-la ou ocultá-la.",
   "settings.strip.preview": "Prévia",
   "settings.strip.providers": "Provedores (até {max})",
   "settings.strip.providersHint": "Marque para mostrar, arraste para reordenar. Esta ordem vale só para a faixa.",

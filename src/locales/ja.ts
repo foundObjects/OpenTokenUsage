@@ -542,7 +542,7 @@ export const ja: Messages = {
   "settings.strip.offset": "余白 (px)",
   "settings.strip.positionHint": "右は通知領域の隣に表示します。もう一方は Windows のアイコン配置に合わせます。アイコンが中央揃えなら左端、左揃えならタスク バーの中央です。スタート、アプリ、ウィジェットには重なりません。余白は画面の拡大率に合わせて調整されます。",
   "settings.strip.enable": "タスク バーに表示",
-  "settings.strip.enableHint": "Windows には公式の表示場所がないため、更新で位置がずれたり非表示になったりすることがあります。オンの間は通知領域にアプリのアイコンだけが表示され、別のアイコン スタイルを選ぶとこの表示はオフになります。",
+  "settings.strip.enableHint": "どのトレイ アイコン スタイルでも、タスク バーに使用状況を表示できます。Windows には公式の表示場所がないため、更新で位置がずれたり非表示になったりすることがあります。",
   "settings.strip.preview": "プレビュー",
   "settings.strip.providers": "プロバイダー（最大 {max} 件）",
   "settings.strip.providersHint": "チェックで表示、ドラッグで並べ替え。この順序はこの表示専用です。",

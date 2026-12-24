@@ -843,21 +843,17 @@ export const loadPaceWorkdays = () => loadBoolean(PACE_WORKDAYS_KEY, false);
 export const savePaceWorkdays = (value: boolean) => saveBoolean(PACE_WORKDAYS_KEY, value);
 export const saveTrayLogoColors = (value: boolean) => saveBoolean(TRAY_LOGO_COLORS_KEY, value);
 
-/** Experimental: usage text embedded in the taskbar next to the tray (`taskbar_strip.rs`). */
-/**
- * On unless the user turned it off, or picked a tray style that shows numbers (the two exclude each other):
- * a new install, and an older one that never touched it, gets the strip.
- */
 export async function loadTaskbarStrip(): Promise<boolean> {
   const stored = await store.get<unknown>(TASKBAR_STRIP_KEY);
   if (typeof stored === "boolean") return stored;
-  // A legacy tray style not migrated yet (the bootstrap migrates it later): the ones that become a style with
-  // numbers (`migrateLegacyTraySettings`) are a choice made too.
+
+  // Save the old default once so upgrading preserves the layout and later tray changes can't alter it.
+  // The bootstrap migrates legacy tray styles after loading the strip.
   const legacy = await store.get<unknown>(LEGACY_TRAY_ICON_STYLE_KEY);
-  if ((await store.get<unknown>(MENUBAR_ICON_STYLE_KEY)) == null && (legacy === "bars" || legacy === "circle")) {
-    return false;
-  }
-  return (await loadMenubarIconStyle()) === "icon";
+  const legacyNumbers = (legacy === "bars" || legacy === "circle") && (await store.get(MENUBAR_ICON_STYLE_KEY)) == null;
+  const enabled = !legacyNumbers && (await loadMenubarIconStyle()) === "icon";
+  await saveTaskbarStrip(enabled).catch((error) => console.error("Failed to save taskbar strip:", error));
+  return enabled;
 }
 export const saveTaskbarStrip = (value: boolean) => saveBoolean(TASKBAR_STRIP_KEY, value);
 

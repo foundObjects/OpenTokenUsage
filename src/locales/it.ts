@@ -542,7 +542,7 @@ export const it: Messages = {
   "settings.strip.offset": "Distanza (px)",
   "settings.strip.positionHint": "A destra si trova accanto all’area di notifica. L’altra opzione segue l’allineamento delle icone di Windows: il bordo sinistro se sono centrate, il centro se sono a sinistra. La striscia non copre Start, le app e i widget. La distanza segue il ridimensionamento dello schermo.",
   "settings.strip.enable": "Mostra nella barra delle applicazioni",
-  "settings.strip.enableHint": "Windows non ha un posto ufficiale per questo, quindi un aggiornamento può spostarla o nasconderla. Quando è attiva, l'area di notifica mostra solo l'icona dell'app; scegliere un altro stile di icona disattiva la striscia.",
+  "settings.strip.enableHint": "La striscia funziona con qualsiasi stile di icona dell'area di notifica. Windows non prevede una posizione ufficiale per la striscia, quindi un aggiornamento può spostarla o nasconderla.",
   "settings.strip.preview": "Anteprima",
   "settings.strip.providers": "Provider (massimo {max})",
   "settings.strip.providersHint": "Seleziona per mostrare, trascina per riordinare. Questo ordine vale solo per la striscia.",

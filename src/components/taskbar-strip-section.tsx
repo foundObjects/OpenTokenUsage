@@ -23,7 +23,6 @@ import {
   TASKBAR_STRIP_COLOR_MODES,
   TASKBAR_STRIP_COLOR_SCALES,
   TASKBAR_STRIP_FONTS,
-  type MenubarIconStyle,
   type TaskbarStripColorMode,
   type TaskbarStripFont,
   type SettingOption,
@@ -387,7 +386,7 @@ function DesktopWidgetControls({ value, onChange }: { value: DesktopWidgets; onC
  * Experimental taskbar strip (on/off, live preview, where it sits), its desktop widgets, and the look
  * both share (providers, fonts, colors): three cards.
  */
-export function TaskbarStripSection({ onMenubarIconStyleChange }: { onMenubarIconStyleChange: (style: MenubarIconStyle) => void }) {
+export function TaskbarStripSection() {
   const enabled = useAppPreferencesStore((state) => state.taskbarStrip)
   const setEnabled = useAppPreferencesStore((state) => state.setTaskbarStrip)
   const widgets = useAppPreferencesStore((state) => state.desktopWidgets)
@@ -418,8 +417,6 @@ export function TaskbarStripSection({ onMenubarIconStyleChange }: { onMenubarIco
   const setStripEnabled = (next: boolean) => {
     setEnabled(next)
     void saveTaskbarStrip(next).catch((error) => console.error("Failed to save taskbar strip:", error))
-    // The strip replaces the tray styles that show numbers: keep just the app icon in the tray.
-    if (next) onMenubarIconStyleChange("icon")
   }
 
   const nameOf = (id: string) => pluginsMeta.find((meta) => meta.id === id)?.name ?? id

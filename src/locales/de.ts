@@ -542,7 +542,7 @@ export const de: Messages = {
   "settings.strip.offset": "Abstand (px)",
   "settings.strip.positionHint": "Rechts liegt neben dem Infobereich. Die andere Seite richtet sich nach der Ausrichtung der Taskleistensymbole: am linken Rand, wenn sie zentriert sind, in der Mitte, wenn sie links stehen. Die Leiste hält sich von Start, Apps und Widgets fern. Der Abstand wird mit der Anzeige skaliert.",
   "settings.strip.enable": "In der Taskleiste anzeigen",
-  "settings.strip.enableHint": "Windows bietet dafür keinen offiziellen Platz, daher kann ein Update die Anzeige verschieben oder ausblenden. Solange sie an ist, zeigt der Infobereich nur das App-Symbol; ein anderer Symbolstil schaltet die Leiste aus.",
+  "settings.strip.enableHint": "Die Leiste funktioniert mit jedem Symbolstil im Infobereich. Windows sieht dafür keinen festen Platz vor, daher kann ein Update die Leiste verschieben oder ausblenden.",
   "settings.strip.preview": "Vorschau",
   "settings.strip.providers": "Anbieter (höchstens {max})",
   "settings.strip.providersHint": "Zum Anzeigen anhaken, zum Sortieren ziehen. Diese Reihenfolge gilt nur für die Leiste.",

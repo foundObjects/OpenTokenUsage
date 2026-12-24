@@ -542,7 +542,7 @@ export const tr: Messages = {
   "settings.strip.offset": "Boşluk (px)",
   "settings.strip.positionHint": "Sağ, tepsinin yanında durur. Diğer seçenek Windows'taki simge hizalamasına uyar: simgeler ortadaysa sol kenar, soldaysa görev çubuğunun ortası. Şerit Başlat'ın, uygulamaların ve Widget'ların üstüne binmez. Boşluk ekran ölçeğine göre ayarlanır.",
   "settings.strip.enable": "Görev çubuğunda göster",
-  "settings.strip.enableHint": "Windows'ta bunun resmi bir yeri yok; bir güncelleme yerini kaydırabilir veya gizleyebilir. Açıkken bildirim alanında yalnızca uygulama simgesi kalır; başka bir simge stili seçmek şeridi kapatır.",
+  "settings.strip.enableHint": "Şerit tüm bildirim alanı simge stilleriyle çalışır. Windows'ta şerit için resmi bir yer olmadığından bir güncelleme şeridi taşıyabilir veya gizleyebilir.",
   "settings.strip.preview": "Önizleme",
   "settings.strip.providers": "Sağlayıcılar (en fazla {max})",
   "settings.strip.providersHint": "Göstermek için işaretleyin, sıralamak için sürükleyin. Bu sıra yalnızca şerit içindir.",

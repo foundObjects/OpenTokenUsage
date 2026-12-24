@@ -43,6 +43,7 @@ import {
   saveStartOnLogin,
   saveThemeMode,
   saveTimeFormatMode,
+  saveTaskbarStrip,
   saveTaskbarStripStyle,
 } from "@/lib/settings"
 import type { PluginMeta } from "@/lib/plugin-types"
@@ -99,22 +100,26 @@ describe("settings", () => {
     await expect(loadCollapsedSections()).resolves.toEqual(["heatmap"])
   })
 
-  it("shows the taskbar strip unless it was turned off or a tray style with numbers was picked", async () => {
-    storeState.clear()
+  it("keeps the default strip on across tray style changes and restarts", async () => {
     await expect(loadTaskbarStrip()).resolves.toBe(true)
-    storeState.set("menubarIconStyle", "numbers")
-    await expect(loadTaskbarStrip()).resolves.toBe(false)
-    storeState.set("menubarIconStyle", "icon")
-    storeState.set("taskbarStrip", false)
-    await expect(loadTaskbarStrip()).resolves.toBe(false)
-    // A tray style from before `menubarIconStyle`, migrated only later in the bootstrap.
-    storeState.clear()
-    storeState.set("trayIconStyle", "bars")
-    await expect(loadTaskbarStrip()).resolves.toBe(false)
-    // One that migrates to the plain icon gets the strip on its first start already.
-    storeState.clear()
-    storeState.set("trayIconStyle", "provider")
+    await saveMenubarIconStyle("numbers")
     await expect(loadTaskbarStrip()).resolves.toBe(true)
+    await saveTaskbarStrip(false)
+    await saveMenubarIconStyle("icon")
+    await expect(loadTaskbarStrip()).resolves.toBe(false)
+  })
+
+  it.each([
+    ["menubarIconStyle", "numbers", false],
+    ["trayIconStyle", "bars", false],
+    ["trayIconStyle", "circle", false],
+    ["trayIconStyle", "provider", true],
+  ] as const)("preserves the previous strip default for %s=%s once", async (key, style, enabled) => {
+    storeState.set(key, style)
+    await expect(loadTaskbarStrip()).resolves.toBe(enabled)
+    await migrateLegacyTraySettings()
+    await saveMenubarIconStyle(enabled ? "bars" : "icon")
+    await expect(loadTaskbarStrip()).resolves.toBe(enabled)
   })
 
   it("remembers the panel's spot on a new install, not on an older one, and keeps a choice", async () => {
