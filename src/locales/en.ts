@@ -542,7 +542,7 @@ export const en = {
   "settings.strip.offset": "Offset (px)",
   "settings.strip.positionHint": "Right sits beside the tray. The other side follows how Windows aligns your icons: the left edge when they're centered, the middle when they're on the left. The strip stays clear of Start, apps and Widgets. Offset adds space and scales with your display.",
   "settings.strip.enable": "Show on the taskbar",
-  "settings.strip.enableHint": "Windows has no official place for this, so an update may move or hide it. While it's on, the tray shows only the app icon; picking another tray style turns the strip off.",
+  "settings.strip.enableHint": "The strip works with any tray icon style. Windows has no official place for it, so an update may move or hide it.",
   "settings.strip.preview": "Preview",
   "settings.strip.providers": "Providers (up to {max})",
   "settings.strip.providersHint": "Tick to show, drag to reorder. This order is only for the strip.",

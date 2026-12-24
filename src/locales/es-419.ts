@@ -542,7 +542,7 @@ export const es419: Messages = {
   "settings.strip.offset": "Separación (px)",
   "settings.strip.positionHint": "Derecha queda junto a la bandeja. La otra opción sigue la alineación de los íconos de Windows: el borde izquierdo si están centrados y el centro si están a la izquierda. La franja no cubre Inicio, las apps ni Widgets. La separación se ajusta a la escala de la pantalla.",
   "settings.strip.enable": "Mostrar en la barra de tareas",
-  "settings.strip.enableHint": "Windows no tiene un lugar oficial para esto, así que una actualización puede moverla u ocultarla. Mientras esté activa, el área de notificación muestra solo el ícono de la app; elegir otro estilo de ícono desactiva la franja.",
+  "settings.strip.enableHint": "La franja funciona con cualquier estilo de ícono de la bandeja. Windows no tiene un lugar oficial para la franja, así que una actualización puede moverla u ocultarla.",
   "settings.strip.preview": "Vista previa",
   "settings.strip.providers": "Proveedores (hasta {max})",
   "settings.strip.providersHint": "Marca para mostrar, arrastra para reordenar. Este orden es solo para la franja.",

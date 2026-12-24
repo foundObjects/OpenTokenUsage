@@ -75,7 +75,6 @@ import {
   saveWhatsNew,
   saveTrayHiddenPlugins,
   saveTrayLogoColors,
-  saveTaskbarStrip,
   saveUsageAlerts,
   THEME_OPTIONS,
   TIME_FORMAT_OPTIONS,
@@ -1063,16 +1062,6 @@ export function SettingsPage({
   startOnLogin,
   onStartOnLoginChange,
 }: SettingsPageProps) {
-  const taskbarStrip = useAppPreferencesStore((state) => state.taskbarStrip);
-  const setTaskbarStrip = useAppPreferencesStore((state) => state.setTaskbarStrip);
-  // The taskbar strip and the tray styles that show numbers exclude each other.
-  const handleMenubarIconStyleChange = (style: MenubarIconStyle) => {
-    if (style !== "icon" && taskbarStrip) {
-      setTaskbarStrip(false);
-      void saveTaskbarStrip(false).catch((error) => console.error("Failed to save taskbar strip:", error));
-    }
-    onMenubarIconStyleChange(style);
-  };
   const trayHiddenPlugins = useAppPreferencesStore((state) => state.trayHiddenPlugins);
   const setTrayHiddenPlugins = useAppPreferencesStore((state) => state.setTrayHiddenPlugins);
   const handleToggleTray = (id: string) => {
@@ -1209,7 +1198,7 @@ export function SettingsPage({
             ariaLabel={t("settings.tray.title")}
             options={MENUBAR_ICON_STYLE_OPTIONS}
             value={menubarIconStyle}
-            onChange={handleMenubarIconStyleChange}
+            onChange={onMenubarIconStyleChange}
             itemClassName="h-9 flex items-center justify-center"
             renderOption={(option) => (
               <TrayIconStylePreview style={option.value} traySettingsPreview={traySettingsPreview} />
@@ -1294,7 +1283,7 @@ export function SettingsPage({
           )}
         </SettingsSection>
 
-        <TaskbarStripSection onMenubarIconStyleChange={onMenubarIconStyleChange} />
+        <TaskbarStripSection />
       </TabsContent>
 
       <TabsContent value="appearance" className="min-w-0 space-y-1">

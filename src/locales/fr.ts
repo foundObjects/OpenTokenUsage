@@ -542,7 +542,7 @@ export const fr: Messages = {
   "settings.strip.offset": "Décalage (px)",
   "settings.strip.positionHint": "À droite, la bande se place à côté de la zone de notification. L’autre option suit l’alignement des icônes de Windows : le bord gauche si elles sont centrées, le milieu si elles sont à gauche. La bande évite Démarrer, les applications et les widgets. Le décalage suit la mise à l’échelle de l’écran.",
   "settings.strip.enable": "Afficher dans la barre des tâches",
-  "settings.strip.enableHint": "Windows ne prévoit pas d'emplacement officiel pour cela : une mise à jour peut la déplacer ou la masquer. Tant qu'elle est active, la zone de notification n'affiche que l'icône de l'app ; choisir un autre style d'icône désactive la bande.",
+  "settings.strip.enableHint": "La bande fonctionne avec tous les styles d'icône de la zone de notification. Windows ne prévoit aucun emplacement officiel pour la bande. Une mise à jour peut donc la déplacer ou la masquer.",
   "settings.strip.preview": "Aperçu",
   "settings.strip.providers": "Fournisseurs (jusqu'à {max})",
   "settings.strip.providersHint": "Cochez pour afficher, faites glisser pour réorganiser. Cet ordre ne concerne que la bande.",

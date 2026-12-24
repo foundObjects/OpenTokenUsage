@@ -42,6 +42,7 @@ vi.mock("@dnd-kit/utilities", () => ({
 }))
 
 import { SettingsPage } from "@/pages/settings"
+import * as settings from "@/lib/settings"
 import { DEFAULT_ALERT_SETTINGS, DEFAULT_DESKTOP_WIDGETS } from "@/lib/settings"
 import { useAppPreferencesStore } from "@/stores/app-preferences-store"
 
@@ -444,6 +445,45 @@ describe("SettingsPage", () => {
     await openCategory("Taskbar & desktop")
     expect(screen.getByText("Tray icon")).toBeInTheDocument()
     expect(screen.getByText("What shows next to the clock on the taskbar")).toBeInTheDocument()
+  })
+
+  it("keeps the tray style when toggling the taskbar strip", async () => {
+    const saved = useAppPreferencesStore.getState().taskbarStrip
+    const saveStrip = vi.spyOn(settings, "saveTaskbarStrip").mockResolvedValue(undefined)
+    const changeStyle = vi.fn()
+    useAppPreferencesStore.setState({ taskbarStrip: false })
+    try {
+      render(<SettingsPage {...defaultProps} menubarIconStyle="bars" onMenubarIconStyleChange={changeStyle} />)
+      await openCategory("Taskbar & desktop")
+      const strip = () => screen.getByRole("checkbox", { name: /Show on the taskbar/ })
+      await userEvent.click(strip())
+      expect(strip()).toBeChecked()
+      await userEvent.click(strip())
+      expect(strip()).not.toBeChecked()
+      expect(saveStrip.mock.calls).toEqual([[true], [false]])
+      expect(changeStyle).not.toHaveBeenCalled()
+    } finally {
+      useAppPreferencesStore.setState({ taskbarStrip: saved })
+    }
+  })
+
+  it("keeps the taskbar strip enabled when changing tray styles", async () => {
+    const saved = useAppPreferencesStore.getState().taskbarStrip
+    const saveStrip = vi.spyOn(settings, "saveTaskbarStrip").mockResolvedValue(undefined)
+    const changeStyle = vi.fn()
+    useAppPreferencesStore.setState({ taskbarStrip: true })
+    try {
+      render(<SettingsPage {...defaultProps} onMenubarIconStyleChange={changeStyle} />)
+      await openCategory("Taskbar & desktop")
+      for (const name of ["Bars", "Percent", "Number per provider", "Logo per provider"]) {
+        await userEvent.click(screen.getByRole("radio", { name }))
+        expect(screen.getByRole("checkbox", { name: /Show on the taskbar/ })).toBeChecked()
+      }
+      expect(changeStyle.mock.calls).toEqual([["bars"], ["percent"], ["numbers"], ["logos"]])
+      expect(saveStrip).not.toHaveBeenCalled()
+    } finally {
+      useAppPreferencesStore.setState({ taskbarStrip: saved })
+    }
   })
 
   it("clicking Bars triggers onMenubarIconStyleChange(\"bars\")", async () => {
